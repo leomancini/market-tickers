@@ -73,11 +73,12 @@ function saveCache(prices) {
 }
 
 async function fetchBatch(symbols) {
-  const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/spark?symbols=${encodeURIComponent(symbols.join(","))}&range=1d&interval=1d`;
-  const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(yahooUrl)}`;
+  const yahooUrl = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbols.join(","))}`;
+  const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(yahooUrl)}`;
   const res = await fetch(proxyUrl);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const wrapper = await res.json();
+  return JSON.parse(wrapper.contents);
 }
 
 async function fetchPrices() {
@@ -89,20 +90,15 @@ async function fetchPrices() {
   }
 
   const results = await Promise.all(batches.map(fetchBatch));
-  const data = Object.assign({}, ...results);
+  const allQuotes = results.flatMap((r) => r.quoteResponse?.result || []);
 
   const prices = {};
-  for (const ticker of TICKERS) {
-    const quote = data[ticker.symbol];
-    if (quote) {
-      const price = quote.close?.[quote.close.length - 1];
-      const prevClose = quote.chartPreviousClose;
-      const change =
-        price != null && prevClose != null ? price - prevClose : null;
-      const changePercent =
-        change != null && prevClose ? (change / prevClose) * 100 : null;
-      prices[ticker.symbol] = { price, prevClose, change, changePercent };
-    }
+  for (const quote of allQuotes) {
+    const price = quote.regularMarketPrice;
+    const prevClose = quote.regularMarketPreviousClose;
+    const change = quote.regularMarketChange;
+    const changePercent = quote.regularMarketChangePercent;
+    prices[quote.symbol] = { price, prevClose, change, changePercent };
   }
   return prices;
 }
