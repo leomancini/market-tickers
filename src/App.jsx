@@ -73,7 +73,7 @@ function saveCache(prices) {
 }
 
 async function fetchBatch(symbols) {
-  const res = await fetch(`https://labs.noshado.ws/market-tickers-proxy/?symbols=${encodeURIComponent(symbols.join(","))}`);
+  const res = await fetch(`https://labs.noshado.ws/market-tickers-proxy/?symbols=${symbols.join(",")}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -87,15 +87,20 @@ async function fetchPrices() {
   }
 
   const results = await Promise.all(batches.map(fetchBatch));
-  const allQuotes = results.flatMap((r) => r.quoteResponse?.result || []);
+  const data = Object.assign({}, ...results);
 
   const prices = {};
-  for (const quote of allQuotes) {
-    const price = quote.regularMarketPrice;
-    const prevClose = quote.regularMarketPreviousClose;
-    const change = quote.regularMarketChange;
-    const changePercent = quote.regularMarketChangePercent;
-    prices[quote.symbol] = { price, prevClose, change, changePercent };
+  for (const ticker of TICKERS) {
+    const quote = data[ticker.symbol];
+    if (quote) {
+      const price = quote.close?.[quote.close.length - 1];
+      const prevClose = quote.chartPreviousClose;
+      const change =
+        price != null && prevClose != null ? price - prevClose : null;
+      const changePercent =
+        change != null && prevClose ? (change / prevClose) * 100 : null;
+      prices[ticker.symbol] = { price, prevClose, change, changePercent };
+    }
   }
   return prices;
 }
