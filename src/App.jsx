@@ -73,12 +73,9 @@ function saveCache(prices) {
 }
 
 async function fetchBatch(symbols) {
-  const yahooUrl = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbols.join(","))}`;
-  const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(yahooUrl)}`;
-  const res = await fetch(proxyUrl);
+  const res = await fetch(`https://labs.noshado.ws/market-tickers-proxy/?symbols=${encodeURIComponent(symbols.join(","))}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const wrapper = await res.json();
-  return JSON.parse(wrapper.contents);
+  return res.json();
 }
 
 async function fetchPrices() {
