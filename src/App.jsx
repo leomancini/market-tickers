@@ -193,8 +193,9 @@ const CardInner = styled.a`
     transform: scale(0.94);
   }
 
-  &:hover {
+  &:hover, &:focus {
     background: #111;
+    outline: none;
   }
 `;
 
