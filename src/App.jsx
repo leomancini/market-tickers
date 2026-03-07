@@ -3,52 +3,52 @@ import styled, { keyframes } from "styled-components";
 
 const TICKERS = [
   // US Markets
-  { symbol: "^GSPC", name: "S&P 500", unit: "pts", prefix: "" },
-  { symbol: "^DJI", name: "Dow Jones", unit: "pts", prefix: "" },
-  { symbol: "^IXIC", name: "Nasdaq", unit: "pts", prefix: "" },
-  { symbol: "^RUT", name: "Russell 2000", unit: "pts", prefix: "" },
-  { symbol: "^VIX", name: "VIX", unit: "pts", prefix: "" },
+  { symbol: "^GSPC", name: "S&P 500", unit: "pts", prefix: "", emoji: "🇺🇸" },
+  { symbol: "^DJI", name: "Dow Jones", unit: "pts", prefix: "", emoji: "📊" },
+  { symbol: "^IXIC", name: "Nasdaq", unit: "pts", prefix: "", emoji: "💻" },
+  { symbol: "^RUT", name: "Russell 2000", unit: "pts", prefix: "", emoji: "📈" },
+  { symbol: "^VIX", name: "VIX", unit: "pts", prefix: "", emoji: "😰" },
 
   // Forex
-  { symbol: "EURUSD=X", name: "EUR/USD", unit: "", prefix: "" },
-  { symbol: "GBPUSD=X", name: "GBP/USD", unit: "", prefix: "" },
-  { symbol: "JPY=X", name: "USD/JPY", unit: "", prefix: "" },
-  { symbol: "AUDUSD=X", name: "AUD/USD", unit: "", prefix: "" },
-  { symbol: "CADUSD=X", name: "CAD/USD", unit: "", prefix: "" },
-  { symbol: "CHF=X", name: "USD/CHF", unit: "", prefix: "" },
+  { symbol: "EURUSD=X", name: "EUR/USD", unit: "", prefix: "", emoji: "🇪🇺" },
+  { symbol: "GBPUSD=X", name: "GBP/USD", unit: "", prefix: "", emoji: "🇬🇧" },
+  { symbol: "JPY=X", name: "USD/JPY", unit: "", prefix: "", emoji: "🇯🇵" },
+  { symbol: "AUDUSD=X", name: "AUD/USD", unit: "", prefix: "", emoji: "🇦🇺" },
+  { symbol: "CADUSD=X", name: "CAD/USD", unit: "", prefix: "", emoji: "🇨🇦" },
+  { symbol: "CHF=X", name: "USD/CHF", unit: "", prefix: "", emoji: "🇨🇭" },
 
   // Commodities
-  { symbol: "GC=F", name: "Gold", unit: "oz" },
-  { symbol: "SI=F", name: "Silver", unit: "oz" },
-  { symbol: "CL=F", name: "Crude Oil", unit: "bbl" },
-  { symbol: "BZ=F", name: "Brent Crude", unit: "bbl" },
-  { symbol: "NG=F", name: "Natural Gas", unit: "MMBtu" },
-  { symbol: "HG=F", name: "Copper", unit: "lb" },
-  { symbol: "PL=F", name: "Platinum", unit: "oz" },
-  { symbol: "PA=F", name: "Palladium", unit: "oz" },
-  { symbol: "ZC=F", name: "Corn", unit: "bu" },
-  { symbol: "ZW=F", name: "Wheat", unit: "bu" },
-  { symbol: "ZS=F", name: "Soybeans", unit: "bu" },
-  { symbol: "KC=F", name: "Coffee", unit: "lb" },
+  { symbol: "GC=F", name: "Gold", unit: "oz", emoji: "🥇" },
+  { symbol: "SI=F", name: "Silver", unit: "oz", emoji: "🥈" },
+  { symbol: "CL=F", name: "Crude Oil", unit: "bbl", emoji: "🛢️" },
+  { symbol: "BZ=F", name: "Brent Crude", unit: "bbl", emoji: "🛢️" },
+  { symbol: "NG=F", name: "Natural Gas", unit: "MMBtu", emoji: "🔥" },
+  { symbol: "HG=F", name: "Copper", unit: "lb", emoji: "🔶" },
+  { symbol: "PL=F", name: "Platinum", unit: "oz", emoji: "✨" },
+  { symbol: "PA=F", name: "Palladium", unit: "oz", emoji: "💎" },
+  { symbol: "ZC=F", name: "Corn", unit: "bu", emoji: "🌽" },
+  { symbol: "ZW=F", name: "Wheat", unit: "bu", emoji: "🌾" },
+  { symbol: "ZS=F", name: "Soybeans", unit: "bu", emoji: "🫘" },
+  { symbol: "KC=F", name: "Coffee", unit: "lb", emoji: "☕" },
 
   // Crypto
-  { symbol: "BTC-USD", name: "Bitcoin", unit: "USD" },
-  { symbol: "ETH-USD", name: "Ethereum", unit: "USD" },
-  { symbol: "SOL-USD", name: "Solana", unit: "USD" },
-  { symbol: "XRP-USD", name: "XRP", unit: "USD" },
+  { symbol: "BTC-USD", name: "Bitcoin", unit: "USD", emoji: "₿" },
+  { symbol: "ETH-USD", name: "Ethereum", unit: "USD", emoji: "💠" },
+  { symbol: "SOL-USD", name: "Solana", unit: "USD", emoji: "☀️" },
+  { symbol: "XRP-USD", name: "XRP", unit: "USD", emoji: "💧" },
 
   // Global
-  { symbol: "^FTSE", name: "FTSE 100", unit: "pts", prefix: "" },
-  { symbol: "^N225", name: "Nikkei 225", unit: "pts", prefix: "" },
-  { symbol: "^GDAXI", name: "DAX", unit: "pts", prefix: "" },
-  { symbol: "^HSI", name: "Hang Seng", unit: "pts", prefix: "" },
-  { symbol: "^STOXX50E", name: "Euro Stoxx 50", unit: "pts", prefix: "" },
+  { symbol: "^FTSE", name: "FTSE 100", unit: "pts", prefix: "", emoji: "🇬🇧" },
+  { symbol: "^N225", name: "Nikkei 225", unit: "pts", prefix: "", emoji: "🇯🇵" },
+  { symbol: "^GDAXI", name: "DAX", unit: "pts", prefix: "", emoji: "🇩🇪" },
+  { symbol: "^HSI", name: "Hang Seng", unit: "pts", prefix: "", emoji: "🇭🇰" },
+  { symbol: "^STOXX50E", name: "Euro Stoxx 50", unit: "pts", prefix: "", emoji: "🇪🇺" },
 
   // Bonds
-  { symbol: "^TNX", name: "10Y Treasury", unit: "%", prefix: "" },
-  { symbol: "^TYX", name: "30Y Treasury", unit: "%", prefix: "" },
-  { symbol: "^FVX", name: "5Y Treasury", unit: "%", prefix: "" },
-  { symbol: "^IRX", name: "3M T-Bill", unit: "%", prefix: "" },
+  { symbol: "^TNX", name: "10Y Treasury", unit: "%", prefix: "", emoji: "🏛️" },
+  { symbol: "^TYX", name: "30Y Treasury", unit: "%", prefix: "", emoji: "🏛️" },
+  { symbol: "^FVX", name: "5Y Treasury", unit: "%", prefix: "", emoji: "🏛️" },
+  { symbol: "^IRX", name: "3M T-Bill", unit: "%", prefix: "", emoji: "🏛️" },
 
 ];
 
@@ -140,7 +140,7 @@ const Page = styled.div`
   min-height: 100vh;
   background: #000;
   color: #e0e0e0;
-  padding: 32px 0 0;
+  padding: 20px 0 0;
 `;
 
 const Header = styled.header`
@@ -172,10 +172,6 @@ const Grid = styled.div`
 `;
 
 const Card = styled.div`
-  background: #000;
-  border: none;
-  border-radius: 0;
-  padding: 0 40px 40px;
   animation: ${(p) =>
       p.$flash === "up"
         ? flashGreen
@@ -183,13 +179,40 @@ const Card = styled.div`
         ? flashRed
         : "none"}
     0.8s ease-out;
+`;
 
+const CardInner = styled.a`
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  margin: -4px 16px;
+  padding: 22px 24px 22px;
+  border-radius: 20px;
+  transition: background 0.2s, transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:hover {
+    background: #111;
+  }
+`;
+
+const Emoji = styled.span`
+  filter: grayscale(1);
+  transition: filter 0.2s;
+
+  ${CardInner}:hover & {
+    filter: grayscale(0);
+  }
 `;
 
 const CommodityName = styled.div`
   font-size: 16px;
   color: #666;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   display: flex;
   align-items: baseline;
   gap: 6px;
@@ -278,7 +301,7 @@ function App() {
   const prevPricesRef = useRef({});
 
   useEffect(() => {
-    document.title = "Market";
+    document.title = "Markets";
     if (cached.current) {
       prevPricesRef.current = cached.current.prices;
       setLastUpdate(new Date(cached.current.timestamp));
@@ -295,7 +318,7 @@ function App() {
       const tz = lastUpdate.toLocaleTimeString("en-US", {
         timeZoneName: "shortGeneric",
       }).split(" ").pop();
-      document.title = `Market as of ${time} ${tz}`;
+      document.title = `Markets · ${time} ${tz}`;
     }
   }, [lastUpdate]);
 
@@ -365,20 +388,26 @@ function App() {
               key={ticker.symbol}
               $flash={flashes[ticker.symbol] || null}
             >
-              <CommodityName>
-                {ticker.name} <Unit>{ticker.unit}</Unit>
-              </CommodityName>
-              <Price>
-                {ticker.prefix !== undefined ? ticker.prefix : "$"}{formatPrice(data?.price)}
-              </Price>
-              <UnitRow>
-                <Change
-                  $positive={data?.change > 0}
-                  $negative={data?.change < 0}
-                >
-                  {formatChange(data?.changePercent)}
-                </Change>
-              </UnitRow>
+              <CardInner
+                href={`https://finance.yahoo.com/quote/${encodeURIComponent(ticker.symbol)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <CommodityName>
+                  <Emoji>{ticker.emoji}</Emoji> {ticker.name} <Unit>{ticker.unit}</Unit>
+                </CommodityName>
+                <Price>
+                  {ticker.prefix !== undefined ? ticker.prefix : "$"}{formatPrice(data?.price)}
+                </Price>
+                <UnitRow>
+                  <Change
+                    $positive={data?.change > 0}
+                    $negative={data?.change < 0}
+                  >
+                    {formatChange(data?.changePercent)}
+                  </Change>
+                </UnitRow>
+              </CardInner>
             </Card>
           );
         })}
